@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fist-o Client Registration</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">Fist-o Client Registration</h1>
+        
+        <form id="clientForm" class="form-container">
+            <!-- Client Details Section -->
+            <div class="form-section">
+                <h2 class="section-title">Client Details</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="clientName">Name</label>
+                        <input type="text" id="clientName" name="clientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientEmail">Email</label>
+                        <input type="email" id="clientEmail" name="clientEmail" required>
+                    </div>
+                    <div class="form-group form-full">
+                        <label for="clientAddress">Address</label>
+                        <textarea id="clientAddress" name="clientAddress" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Contact Section -->
+            <div class="form-section">
+                <h2 class="section-title">Client Contact</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="contactName">Name</label>
+                        <input type="text" id="contactName" name="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" name="contactEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Phone Number</label>
+                        <input type="tel" id="contactPhone" name="contactPhone" required pattern="[0-9]+" inputmode="numeric" title="Please enter only numeric digits" maxlength="15">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Details Section -->
+            <div class="form-section">
+                <h2 class="section-title">Project Details</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="projectName">Project Name</label>
+                        <input type="text" id="projectName" name="projectName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectType">Type of Project</label>
+                        <select id="projectType" name="projectType" required>
+                            <option value="">Select project type</option>
+                            <option value="AR/VR">AR/VR</option>
+                            <option value="2D/3D">2D/3D</option>
+                            <option value="web development">Web Development</option>
+                            <option value="mobile application">Mobile Application</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-full" id="customTypeGroup" style="display: none;">
+                        <label for="customType">Custom Project Type</label>
+                        <input type="text" id="customType" name="customType" placeholder="Please specify...">
+                    </div>
+                    <div class="form-group form-full">
+                        <label for="projectDescription">Description</label>
+                        <textarea id="projectDescription" name="projectDescription" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-container">
+                <button type="submit" id="submitBtn" class="submit-btn">
+                    <span id="submitText">Submit</span>
+                    <div id="loadingSpinner" class="loading-spinner" style="display: none;"></div>
+                </button>
+            </div>
+        </form>
+
+        <div id="successMessage" class="success-message" style="display: none;">
+            <p>✅ Client registration submitted successfully!</p>
+        </div>
+    </div>
+
+    <script src="client-registration.js"></script>
+</body>
+</html>

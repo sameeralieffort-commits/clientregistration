@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Allocation</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">Task Allocation</h1>
+        
+        <div class="form-container">
+            <!-- Project Information Display -->
+            <div class="form-section">
+                <div class="project-info">
+                    <div class="info-item">
+                        <strong>Project Name:</strong>
+                        <span id="displayProjectName">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Description:</strong>
+                        <span id="displayDescription">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Type of Project:</strong>
+                        <span id="displayProjectType">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Allocation Form -->
+            <div class="form-section">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="employee">Employee</label>
+                        <select id="employee" name="employee" required>
+                            <option value="">Select employee</option>
+                            <option value="Sameer">Sameer</option>
+                            <option value="Haris">Haris</option>
+                            <option value="Murugan">Murugan</option>
+                            <option value="Praveen">Praveen</option>
+                            <option value="Sham">Sham</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <h3 class="section-title">Deadline</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="datetime-local" id="startDate" name="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="datetime-local" id="endDate" name="endDate" required>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- Countdown Display -->
+                <div id="countdownContainer" class="countdown-container" style="display: none;">
+                    <div class="countdown-box">
+                        <h3>Time Remaining</h3>
+                        <div id="countdownDisplay" class="countdown-display"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-container">
+                <button type="button" id="allocateBtn" class="submit-btn">
+                    Allocate
+                </button>
+            </div>
+        </div>
+
+        <!-- Allocation Success Message -->
+        <div id="allocationSuccess" class="success-message" style="display: none;">
+            <p>✅ Successfully allocated to employee!</p>
+        </div>
+
+        <!-- Allocation Summary Sheet -->
+        <div id="allocationSheet" class="allocation-sheet" style="display: none;">
+            <h2 class="section-title">Allocation Summary</h2>
+            <div class="allocation-details">
+                <div class="detail-item">
+                    <strong>Employee:</strong>
+                    <span id="sheetEmployee">-</span>
+                </div>
+                <div class="detail-item">
+                    <strong>Project Name:</strong>
+                    <span id="sheetProjectName">-</span>
+                </div>
+                <div class="detail-item">
+                    <strong>Type of Project:</strong>
+                    <span id="sheetProjectType">-</span>
+                </div>
+                <div class="detail-item">
+                    <strong>Description:</strong>
+                    <span id="sheetDescription">-</span>
+                </div>
+                <div class="detail-item">
+                    <strong>Deadline:</strong>
+                    <span id="sheetDeadline">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="task-allocation.js"></script>
+</body>
+</html>
